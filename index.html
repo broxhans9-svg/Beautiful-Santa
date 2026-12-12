@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#040206" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="A Christmas Wish — 一份专属于你的冬日星光与圣诞祝福" />
+  <title>A Christmas Wish · 圣诞祝福</title>
+
+  <!-- 内联精致水晶爱心图标，避免额外网络请求与 404 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fff6fa'/%3E%3Cstop offset='55%25' stop-color='%23f4adc4'/%3E%3Cstop offset='100%25' stop-color='%23b56380'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56C30 54 10 39 10 23c0-7.5 5.8-13 12.8-13 4.3 0 7.7 2.2 9.2 5.4C33.5 12.2 36.9 10 41.2 10 48.2 10 54 15.5 54 23c0 16-20 31-22 33z'/%3E%3C/svg%3E" />
+
+  <!-- 优雅衬线字体（配备完善的本地中英文衬线回退栈，即使离线或微信弱网也即刻优雅渲染） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 第三幕点亮时的极柔和背景玫瑰粉氛围光晕 -->
+  <div id="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Three.js WebGL 渲染画布 -->
+  <canvas id="webgl-canvas" aria-label="交互式三维粒子圣诞树"></canvas>
+
+  <!-- 交互与叙事 UI 层 -->
+  <div id="ui-layer">
+    <!-- 右上角极简控制按钮 -->
+    <header id="top-controls">
+      <button id="btn-replay" class="glass-btn is-hidden" type="button" aria-label="重新播放动画" title="重新播放">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span class="btn-label">Replay</span>
+      </button>
+
+      <button id="btn-music" class="glass-btn" type="button" aria-label="背景音乐开关" aria-pressed="false" title="背景音乐">
+        <span class="music-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="btn-label" id="music-label">Music</span>
+      </button>
+    </header>
+
+    <!-- 第一幕：礼物盒开启提示 -->
+    <div id="gift-prompt" role="button" tabindex="0" aria-label="点击打开圣诞礼物">
+      <p id="prompt-main" class="prompt-en">A little surprise for you</p>
+      <p id="prompt-sub" class="prompt-zh">点击开启这份冬日惊喜</p>
+    </div>
+
+    <!-- 第四幕：圣诞祝福文案 -->
+    <section id="wish-panel" aria-live="polite" aria-hidden="true">
+      <p id="wish-recipient" class="wish-line wish-recipient"></p>
+      <h1 id="wish-en" class="wish-line wish-en"></h1>
+      <div id="wish-divider" class="wish-line wish-divider">
+        <span class="divider-line"></span>
+        <span id="wish-zh" class="wish-zh"></span>
+        <span class="divider-line"></span>
+      </div>
+      <div id="wish-message" class="wish-message"></div>
+      <p id="wish-sender" class="wish-line wish-sender"></p>
+    </section>
+  </div>
+
+  <!-- WebGL 不支持或初始化失败时的优雅降级卡片 -->
+  <div id="webgl-fallback" class="fallback-overlay" hidden>
+    <div class="fallback-card">
+      <div class="fallback-heart" aria-hidden="true">♥</div>
+      <p id="fb-recipient" class="wish-recipient"></p>
+      <h1 id="fb-en" class="wish-en">Merry Christmas</h1>
+      <p id="fb-zh" class="wish-zh-fallback">圣诞快乐</p>
+      <div id="fb-message" class="fallback-message"></div>
+      <p id="fb-sender" class="wish-sender"></p>
+      <p class="fallback-tip">当前浏览器未开启 WebGL 3D 加速，建议使用系统自带浏览器打开以体验完整粒子星光效果。</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

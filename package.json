@@ -1,0 +1,14 @@
+{
+  "name": "a-christmas-wish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "three": "0.170.0"
+  }
+}
